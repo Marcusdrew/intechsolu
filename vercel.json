@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "bun install --frozen-lockfile --registry https://registry.npmjs.org",
+  "buildCommand": "bun run build",
+  "rewrites": [
+    {
+      "source": "/__l5e/assets-v1/:assetId/:filename",
+      "destination": "https://fresh-intech-redo.lovable.app/__l5e/assets-v1/:assetId/:filename"
+    }
+  ]
+}

@@ -13,6 +13,8 @@ export const Route = createFileRoute("/partenaires")({
       { property: "og:title", content: "Partenaires — Innov Tech Solutions" },
       { property: "og:description", content: "Un écosystème solide qui garantit la pérennité de vos solutions." },
       { property: "og:url", content: "/partenaires" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/partenaires" }],
   }),

@@ -17,6 +17,8 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: "À propos — Innov Tech Solutions" },
       { property: "og:description", content: "Notre histoire, notre mission et l'équipe derrière Innov Tech Solutions." },
       { property: "og:url", content: "/about" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/about" }],
   }),

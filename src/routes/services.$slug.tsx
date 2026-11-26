@@ -26,6 +26,7 @@ export const Route = createFileRoute("/services/$slug")({
         { property: "og:description", content: s?.short ?? "" },
         { property: "og:url", content: `/services/${params.slug}` },
         { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: `/services/${params.slug}` }],
     };
@@ -46,7 +47,8 @@ export const Route = createFileRoute("/services/$slug")({
 
 function ServiceDetail() {
   const { slug } = Route.useParams();
-  const service = getService(slug)!;
+  const service = getService(slug);
+  if (!service) throw notFound();
   
   const others = SERVICES.filter((s) => s.slug !== service.slug);
 

@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { ServiceCard } from "@/components/sections/ServiceCard";
@@ -17,6 +17,8 @@ export const Route = createFileRoute("/services")({
       { property: "og:title", content: "Services — Innov Tech Solutions" },
       { property: "og:description", content: "Quatre métiers, une exigence : que ça marche." },
       { property: "og:url", content: "/services" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/services" }],
   }),
@@ -24,6 +26,8 @@ export const Route = createFileRoute("/services")({
 });
 
 function ServicesIndex() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  if (pathname !== "/services" && pathname !== "/services/") return <Outlet />;
   return (
     <>
       <PageHero

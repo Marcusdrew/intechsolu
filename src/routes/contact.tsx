@@ -19,6 +19,8 @@ export const Route = createFileRoute("/contact")({
       { property: "og:title", content: "Contact — Innov Tech Solutions" },
       { property: "og:description", content: "Parlons de votre projet IT. Réponse garantie sous 24h ouvrées." },
       { property: "og:url", content: "/contact" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/contact" }],
   }),

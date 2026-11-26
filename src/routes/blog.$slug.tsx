@@ -20,6 +20,7 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:description", content: p?.excerpt ?? "" },
         { property: "og:url", content: `/blog/${params.slug}` },
         { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: `/blog/${params.slug}` }],
     };
@@ -40,7 +41,8 @@ export const Route = createFileRoute("/blog/$slug")({
 
 function PostDetail() {
   const { slug } = Route.useParams();
-  const post = getPost(slug)!;
+  const post = getPost(slug);
+  if (!post) throw notFound();
   const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (

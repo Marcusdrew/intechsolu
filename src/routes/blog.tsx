@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { motion } from "motion/react";
 import { Clock, User } from "lucide-react";
@@ -15,6 +15,8 @@ export const Route = createFileRoute("/blog")({
       { property: "og:title", content: "Blog & actualités — Innov Tech Solutions" },
       { property: "og:description", content: "Analyses et retours d'expérience IT." },
       { property: "og:url", content: "/blog" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/blog" }],
   }),
@@ -24,6 +26,7 @@ export const Route = createFileRoute("/blog")({
 const CATEGORIES = ["Tous", "Cybersécurité", "Cloud", "ERP", "Stratégie IT", "Innovation"] as const;
 
 function BlogPage() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState<(typeof CATEGORIES)[number]>("Tous");
 
@@ -38,6 +41,8 @@ function BlogPage() {
 
   const featured = posts[0];
   const rest = posts.slice(1);
+
+  if (pathname !== "/blog" && pathname !== "/blog/") return <Outlet />;
 
   return (
     <>
