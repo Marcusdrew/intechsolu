@@ -1,12 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { ArrowRight, ChevronDown } from "lucide-react";
-import heroAsset from "@/assets/hero-tech.jpg.asset.json";
-import teamMeeting from "@/assets/team-meeting.jpg.asset.json";
-import teamOnsite from "@/assets/team-onsite.jpg.asset.json";
+import teamMeeting from "@/assets/equipe-chantier.webp.asset.json";
+import teamOnsite from "@/assets/equipe-baie.webp.asset.json";
+import teamServer from "@/assets/equipe-salle-serveur.webp.asset.json";
+import heroDatacenter from "@/assets/hero-datacenter.jpg";
 import { Button } from "@/components/ui/button";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { ServiceCard } from "@/components/sections/ServiceCard";
+import { HeroSlideshow } from "@/components/sections/HeroSlideshow";
 import { StatCounter } from "@/components/sections/StatCounter";
 import { LogoMarquee } from "@/components/sections/LogoMarquee";
 import { TestimonialCarousel } from "@/components/sections/TestimonialCarousel";
@@ -36,36 +38,34 @@ function HomePage() {
     <>
       {/* HERO */}
       <section className="relative isolate min-h-screen overflow-hidden bg-navy-deep text-background">
-        <img
-          src={heroAsset.url}
-          alt="Centre de données moderne"
-          width={1920}
-          height={1080}
-          className="absolute inset-0 h-full w-full object-cover opacity-45"
+        <HeroSlideshow
+          images={[
+            { src: teamServer.url, alt: "L'équipe Innov Tech Solutions en salle serveur" },
+            { src: heroDatacenter, alt: "Salle serveur et datacenter" },
+            ...SERVICES.slice(0, 3).map((s) => ({ src: s.image, alt: s.title })),
+          ]}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/85 via-navy-deep/70 to-navy-deep" />
+        <div className="absolute inset-0 bg-linear-to-t from-navy-deep/90 via-navy-deep/40 to-navy-deep/30" />
         <div className="absolute inset-0 grain" />
 
-        <div className="container-wide relative flex min-h-screen flex-col justify-center pt-32 pb-20">
+        <div className="container-wide relative flex min-h-screen flex-col justify-end pt-32 pb-28">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
             className="max-w-4xl"
           >
-            <h1 className="font-display text-5xl font-bold leading-[1.02] tracking-tight md:text-7xl lg:text-[5.5rem]">
-              Donnons vie aux idées et à l'innovation grâce à la{" "}
-              <span className="text-gradient-gold">technologie</span>.
+            <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight drop-shadow-lg md:text-6xl lg:text-7xl">
+              L'innovation par la <span className="text-gradient-gold">technologie</span>.
             </h1>
 
 
-            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-background/80 md:text-xl">
-              Réseaux, logiciels sur-mesure, cybersécurité, ERP & BI. Nous concevons,
-              déployons et exploitons l'IT qui transforme votre activité — en RDC et à l'international.
+            <p className="mt-4 max-w-2xl text-lg text-background/90 drop-shadow md:text-xl">
+              Réseaux, logiciels, cybersécurité, ERP & BI.
             </p>
 
 
-            <div className="mt-10 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Button asChild size="lg" className="gap-2 bg-gold text-gold-foreground hover:bg-gold/90">
                 <Link to="/services">
                   Découvrir nos services <ArrowRight className="h-4 w-4" />

@@ -31,7 +31,7 @@ export const REFERENCES: Logo[] = [
   { name: "Bralima", logo: "/references/bralima.png" },
   { name: "Coginta", logo: "/references/coginta.png" },
   { name: "DGDA", logo: "/references/dgda.png" },
-  { name: "DDD", logo: "/references/ddd.png" },
+  { name: "DGI", logo: "/references/dgi.png" },
 ];
 
 export const TESTIMONIALS = [

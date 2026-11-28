@@ -1,4 +1,3 @@
-import logoAsset from "@/assets/it-logo.png.asset.json";
 
 type LogoProps = {
   variant?: "dark" | "light";
@@ -8,10 +7,10 @@ type LogoProps = {
 export function Logo({ variant = "dark", className = "" }: LogoProps) {
   return (
     <img
-      src={logoAsset.url}
+      src="/logo.png"
       alt="Innov Tech Solutions"
-      width={180}
-      height={72}
+      width={800}
+      height={319}
       className={`h-10 w-auto md:h-11 ${variant === "light" ? "brightness-0 invert" : ""} ${className}`}
     />
   );
